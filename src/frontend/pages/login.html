@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Mindspace</title>
+  <link rel="stylesheet" href="/src/frontend/assets/css/login.css" />
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Navbar -->
+    <header class="navbar">
+      <!-- Botão sanduíche -->
+      <div class="menu-toggle" id="menuToggle">☰</div>
+
+      <!-- Menu -->
+      <nav class="menu" id="menu">
+        <button class="logout menu-item-desktop" onclick="goToInicio()">
+          <a href="/src/frontend/index.html">Início</a>
+        </button>
+
+      </nav>
+
+      <!-- Logo -->
+      <div class="logo">
+        <img src="/src/frontend/assets/img/logo.png.jpeg" alt="Logo do site">
+      </div>
+    </header>
+
+    <!-- Formulário de Login -->
+    <main class="main">
+      <div class="login-box">
+        <h2>Login</h2>
+
+        <input type="text" id="cpfInput" placeholder="usuário" />
+        <input type="password" id="senhaInput" placeholder="senha" />
+
+        <p class="erro" id="erroMsg" style="display:none;"></p>
+
+        <button class="login-btn" onclick="handleLogin()">entrar</button>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="/src/frontend/assets/js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,572 @@
+ body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+      background-color: #ececdc;
+  }
+
+  /* Navbar */
+  nav {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    padding: 10px 20px;
+    background-color:  #ececdc;
+  }
+
+  /* navbar Navegação esquerda (li) */
+  .nav-left {
+    display: flex;
+    gap: 20px;
+  }
+
+  .nav-left ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-left li {
+    cursor: pointer;
+    font-weight: bold;
+    margin-left: 10px;
+  }
+
+  /*navbar  Logo central */
+  .logo {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+  }
+
+  .logo img {
+    max-width: 100px;
+    height: auto;
+  }
+
+  /* navbar Botão à direita */
+  .restricted-btn {
+    background-color: #a0522d;
+    color: #fff;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  .restricted-btn a {
+    color: #fff;
+    text-decoration: none;
+  }
+  
+  .botao{  padding: 12px 30px;
+    background-color: #a0522d;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-left: 35%;
+    width: fit-content;}
+
+  /* Responsividade do navbar */
+  @media(max-width: 768px){
+    nav {
+      flex-direction: column;
+    }
+    .logo {
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+    .nav-left {
+      justify-content: center;
+      width: 100%;
+      margin-bottom: 10px;
+    }
+  }
+   /* Container principal */
+  .principal {
+    display: flex;
+    width: 100%;
+    min-height: 400px; /* altura padrão, pode ajustar */
+    background-color: #fff; /* cor de fundo opcional */
+  }
+
+  /* principal Parte esquerda */
+  .left-side {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px;
+  }
+
+  .left-side h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  .left-side button {
+    padding: 12px 30px;
+    background-color: #a0522d;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-left: 35%;
+    width: fit-content;
+  }
+
+  /*principal Parte direita com imagem grande */
+  .right-side {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .right-side img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+
+  /* principal Responsividade */
+  @media(max-width: 768px){
+    .full-width-div {
+      flex-direction: column;
+      min-height: auto;
+    }
+    .right-side {
+      padding: 10px;
+    }
+    .left-side {
+      padding: 20px 10px;
+      text-align: center;
+    }
+  }
+
+
+  /* Container de apresentação */
+  .apresentacao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 40px 20px;
+    background-color: #ececdc; /* bege claro */
+    flex-wrap: wrap; /* responsivo */
+  }
+
+  /* apresentacao Imagem grande à esquerda */
+  .imagem {
+    flex: 1;
+    max-width: 50%;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .imagem img {
+    max-width: 100%;
+    max-height:700px;
+    border-radius: 10px;
+  }
+
+  /* Texto de apresentação à direita */
+  .texto {
+    flex: 1;
+    max-width: 50%;
+    padding: 20px;
+  }
+
+  .texto h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .texto p {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  /* Responsividade da apresentaçao */
+  @media(max-width: 768px){
+    .apresentacao {
+      flex-direction: column;
+    }
+    .imagem, .texto {
+      max-width: 100%;
+      padding: 10px;
+    }
+  }
+ 
+
+  
+
+ 
+   /* Footer */
+  footer {
+    background-color: #ececdc; /* bege claro */
+    padding: 30px 20px;
+    text-align: center;
+  }
+
+  /* Ícones de redes sociais */
+  .social-icons {
+    margin-bottom: 15px;
+   
+  }
+
+  .social-icons a {
+    margin: 0 15px;
+    font-size: 24px;
+    text-decoration: none;
+    
+  }
+
+
+
+  /* Texto de agradecimento */
+  .agradecimento {
+    font-size: 14px;
+    color: #000000;
+    margin-top: 10px;
+  }
+
+  /* Responsividade */
+  @media(max-width: 600px){
+    .social-icons a {
+      margin: 10px 20px;
+      font-size: 20px;
+    }
+  }
+   /* Container principal */
+  .container {
+    display: flex;
+    padding: 40px 20px;
+    background-color: #fff; /* bege claro */
+    flex-wrap: wrap; /* responsivo */
+  }
+
+  /* Esquerda */
+  .esquerda {
+    flex: 1;
+    max-width: 50%;
+    margin-right: 20%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .esquerda p {
+    font-size: 50px;
+    margin-bottom: 20px;
+  }
+
+  .esquerda button {
+    padding: 12px 25px;
+    font-size: 16px;
+    background-color: #a0522d;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  /* Direita com 4 divisões verticais */
+  .direita {
+    flex: 1;
+    max-width: 50%;
+
+    padding: 20px;
+    text-align: left;
+    align-items: left;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .divisao {
+    display: flex;
+    align-items: flex-start;
+    border-left: 5px solid black; /* margem preta grossa na esquerda */
+    padding-left: 10px;
+  }
+
+  .titulo1 {
+    font-weight: bold;
+    margin-top: 20px;
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .iconetitulo {
+    margin-right: 20px;
+    width: 30px;
+  }
+   
+  .texto {
+    font-size: 14px;
+    margin-left: 10px;
+  }
+
+  /* Responsividade em telas menores */
+  @media(max-width: 768px){
+    .container {
+      flex-direction: column;
+    }
+    .esquerda, .direita {
+      max-width: 100%;
+    }
+  }
+  /* Container geral */
+  .duvidas {
+    background-color:#ececdc; /* bege claro */
+    padding: 40px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+    
+  }
+  .botaoduvida{   background-color: #a0522d;
+    color: #fff;
+    border: none;
+    margin-left: 40%;
+    margin-top: 50px;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    
+
+}
+
+  /* Título */
+  .titulo {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 30px;
+    font-weight: bold;
+  }
+
+  /* Cada pergunta e resposta */
+  .pergunta-resposta {
+    margin-bottom: 25px;
+  }
+
+  /* Pergunta */
+  .pergunta {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  /* Resposta */
+  .resposta {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* Estilo para separar respostas e perguntas */
+  hr {
+    border: none;
+    border-top: 2px solid #333; /* linha separadora branca */
+    margin: 20px 0;
+  }
+
+  /* Responsividade */
+  @media(max-width: 768px){
+    .duvidas {
+      padding: 20px 10px;
+    }
+  }
+
+
+
+/* Container centralizado */
+.acolhimento {
+  text-align: center;
+  height: 200px;
+  padding-top: 3%;
+  padding-bottom: 3%;
+  background-color:#ececdc;
+}
+.acolhimento h2 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+.acolhimento p {
+  max-width: 700px;
+  margin: 0 auto 20px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Divisão em 3 partes */
+.servicos {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Parte esquerda e direita (ícones) */
+.parte {
+  flex: 1;
+  min-width: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  max-width: 90%;
+}
+
+/* Ícones */
+.icone {
+  font-size: 10px;
+  margin: 10px;
+}
+.titulo {
+  font-weight: bold;
+  margin-top: 5px;
+  margin-bottom:5px;
+  font-size: 18px;
+  text-align: center;
+}
+.loren {
+  margin-top: 10px;
+  font-size: 14px;
+  margin-bottom: 30px;
+  text-align: center;
+  max-width: 200px;
+}
+
+/* Central imagem grande */
+.imagem-grande {
+  flex: 2;
+  min-width: 250px;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
+.imagem-grande img {
+  max-width: 110%;
+  max-height: 450px;
+  border-radius: 10px;
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+@media(max-width: 768px){
+  .servicos {
+    flex-direction: column;
+    align-items: center;
+  }
+  .parte {
+    width: 100%;
+  }
+  .imagem-grande {
+    margin-top: 10px;
+  }
+}
+
+/* Container principal */
+.processo {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  text-align: center;
+    background-color: #ececdc;
+}
+
+/* Texto no topo */
+.processo p {
+  font-size: 14px;
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+  font-weight: bold;
+  color: #000000;
+
+}
+
+/* Título principal */
+.processo h4 {
+  font-size: 24px;
+  margin-bottom: 30px;
+  font-weight: bold;
+  color: #000000;
+}
+
+/* Container das 3 sessões */
+.sessoes {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Cada sessão */
+.sessao {
+  background-color: #fff;
+  padding: 15px;
+  border-radius: 8px;
+  width: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+/* Imagem pequena */
+.sessao img {
+  width: 50px;
+  height: 50px;
+  margin-bottom: 10px;
+}
+
+/* Texto de cada sessão */
+.sessao p {
+  font-size: 14px;
+  margin: 0;
+  color: #555;
+}
+
+/* Responsividade */
+@media(max-width: 768px) {
+  .sessoes {
+    flex-direction: column;
+    align-items: center;
+  }
+  .sessao {
+    width: 80%;
+  }
+}
+
+/*inserir*/
+.inserir{
+  background-color: #ececdc; 
+  padding-left: 10%; 
+  padding-right: 10%;
+  padding-top:30px ;
+  padding-bottom: 30px;
+  max-width: 100%;
+   margin: auto;
+   text-align: center; color: rgb(0, 0, 0);
+  
+
+}
+.inserir button{
+  background-color: #a0522d; 
+  color: white;
+    border: none;
+     cursor: pointer;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}

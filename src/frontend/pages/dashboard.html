@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR" id="top">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MindSpace • Financeiro</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.lineicons.com/5.0/lineicons.css" />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="/src/frontend/assets/css/dashboard.css">
+</head>
+<body>
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">
+               <img src="/src/frontend/assets/img/mindspace-logo.png" alt="Logo MindSpace">
+          <span class="lni lni-leaf-2"></span>
+        </div>
+        <div>
+          <h1>MindSpace</h1>
+          <small>Financeiro</small>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <!-- Ícone Início -->
+        <a href="#top" class="active" title="Ir para o início"><i class="lni lni-home"></i><span>Início</span></a>
+        <a href="#sec-lanc" title="Lançamentos"><i class="lni lni-wallet-1"></i><span>Lançamentos</span></a>
+        <a href="#" title="Relatórios (em breve)"><i class="lni lni-line-chart-up"></i><span>Relatórios</span></a>
+        <a href="#" title="Configurações (em breve)"><i class="lni lni-gear-1"></i><span>Configurações</span></a>
+      </nav>
+
+      <div class="sidebar-tip">
+        Dica: clique no <strong>✓</strong> da linha para alternar Efetuado/Pendente.
+      </div>
+    </aside>
+
+    
+    <main class="main">
+      <div class="topbar">
+        <h2>Resumo & Lançamentos</h2>
+        <div class="search">
+          <i class="lni lni-search-1"></i>
+          <input type="search" id="busca" placeholder="Buscar por descrição...">
+        </div>
+      </div>
+
+      <!-- Resumo de valores -->
+      <div class="summary" id="resumo">
+        <div class="summary-card receita">
+          <h4>Receitas</h4>
+          <p id="totalReceita">R$ 0,00</p>
+          <p class="summary-sub" id="detReceita">Efetuado: R$ 0,00 • Pendente: R$ 0,00</p>
+        </div>
+        <div class="summary-card despesa">
+          <h4>Despesas</h4>
+          <p id="totalDespesa">R$ 0,00</p>
+          <p class="summary-sub" id="detDespesa">Efetuado: R$ 0,00 • Pendente: R$ 0,00</p>
+        </div>
+        <div class="summary-card saldo">
+          <h4>Saldo</h4>
+          <p id="totalSaldo">R$ 0,00</p>
+          <p class="summary-sub" id="detSaldo">Receitas - Despesas (todos os lançamentos)</p>
+        </div>
+      </div>
+
+      <!-- Tabela -->
+      <section class="panel" id="sec-lanc">
+        <div class="panel-header">
+          <h3>Lançamentos</h3>
+          <div class="d-flex gap-2 flex-wrap">
+            <select class="form-select" id="filtroTipo" style="max-width:190px">
+              <option value="todos">Tipo: Todos</option>
+              <option value="receita">Receita</option>
+              <option value="despesa">Despesa</option>
+            </select>
+            <select class="form-select" id="filtroEfet" style="max-width:210px">
+              <option value="todos">Efetuado: Todos</option>
+              <option value="sim">Efetuado</option>
+              <option value="nao">Pendente</option>
+            </select>
+            <select class="form-select" id="ordem" style="max-width:260px">
+              <option value="data-desc">Ordenar: Data (mais recente)</option>
+              <option value="data-asc">Data (mais antiga)</option>
+              <option value="valor-desc">Valor (maior → menor)</option>
+              <option value="valor-asc">Valor (menor → maior)</option>
+            </select>
+            <button class="btn-b" id="btnNovo"><i class="lni lni-plus"></i> Novo Lançamento</button>
+          </div>
+        </div>
+
+        <div class="table-wrap table-responsive">
+          <table id="tabela">
+            <thead>
+              <tr>
+                <th>Tipo</th>
+                <th>Descrição</th>
+                <th>Data</th>
+                <th class="text-end">Valor</th>
+                <th class="text-center">Efetuado</th>
+                <th class="text-center">Ações</th>
+              </tr>
+            </thead>
+            <tbody><!-- via JS --></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal Lançamento -->
+  <div class="modal fade" id="modalLanc" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <form class="modal-content" id="formLanc">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalTitulo">Novo Lançamento</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body row g-3">
+          <div class="col-md-4">
+            <label class="form-label">Tipo</label>
+            <select id="inpTipo" class="form-select" required>
+              <option value="receita">Receita</option>
+              <option value="despesa">Despesa</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Data</label>
+            <input type="date" id="inpData" class="form-control" required />
+          </div>
+          <div class="col-md-12">
+            <label class="form-label">Descrição</label>
+            <input type="text" id="inpDesc" class="form-control" placeholder="Ex: Sessão, aluguel, material..." required />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Valor (R$)</label>
+            <input type="number" step="0.01" id="inpValor" class="form-control" required />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Efetuado?</label>
+            <select id="inpEfetuado" class="form-select" required>
+              <option value="sim">Sim</option>
+              <option value="nao">Não</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button class="btn btn-b" type="submit"><strong>Salvar</strong></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS (para o Modal) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!--  JS -->
+  <script src="/src/frontend/assets/js/dashboard.js"></script>
+</body>
+</html>
